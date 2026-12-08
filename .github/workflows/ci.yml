@@ -49,3 +49,15 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+          
+      - name: Tag Docker image
+     run: |
+          IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/end-to-end-devops-platform
+          docker tag devops-demo:${{ github.sha }} $IMAGE_NAME:latest
+          docker tag devops-demo:${{ github.sha }} $IMAGE_NAME:${{ github.sha }}
+          
+          - name: Push Docker image to GHCR
+        run: |
+          IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/end-to-end-devops-platform
+          docker push $IMAGE_NAME:latest
+          docker push $IMAGE_NAME:${{ github.sha }}
